@@ -574,6 +574,12 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">
+                        <input type="checkbox" id="doc-c2d-visa" class="doc-checkbox">
+                        <span class="doc-label-text">C2/D US Visa</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
                         <input type="checkbox" id="doc-company-id" class="doc-checkbox">
                         <span class="doc-label-text">Company ID</span>
                     </label>
@@ -722,6 +728,34 @@
                         </div>
                     </div>
 
+                    <!-- Cabin Configuration & Passenger Loads -->
+                    <div class="sector-sub-section">
+                        <h3 class="sub-section-title">💺 Cabin Configuration & Passenger Loads</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-config-${s}">Cabin Configuration</label>
+                                <input type="text" id="cabin-config-${s}" class="form-input" placeholder="14F/76J/399Y">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="total-pax-${s}">Total Passengers</label>
+                                <input type="number" id="total-pax-${s}" class="form-input" placeholder="489">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="infants-${s}">Infants</label>
+                                <input type="number" id="infants-${s}" class="form-input" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-crew-${s}">Cabin Crew Complement</label>
+                                <input type="text" id="cabin-crew-${s}" class="form-input" placeholder="18">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: var(--spacing-lg);">
+                            <label class="form-label" for="special-pax-${s}">Special Passengers / Load Remarks</label>
+                            <textarea id="special-pax-${s}" class="form-textarea"
+                                placeholder="WCHR, UMNR, stretcher cases, weight & balance remarks..."></textarea>
+                        </div>
+                    </div>
+
                     <!-- MEL/CDL -->
                     <div class="sector-sub-section">
                         <h3 class="sub-section-title">🔧 MEL/CDL</h3>
@@ -851,6 +885,11 @@
                 contingencyFuel: val(`contingency-fuel-${s}`),
                 additionalFuel: val(`additional-fuel-${s}`),
                 alternateAirport: val(`alternate-airport-${s}`),
+                cabinConfig: val(`cabin-config-${s}`),
+                totalPax: val(`total-pax-${s}`),
+                infants: val(`infants-${s}`),
+                cabinCrew: val(`cabin-crew-${s}`),
+                specialPax: val(`special-pax-${s}`),
                 melCdl: val(`mel-cdl-${s}`),
                 airacCycle: val(`airac-cycle-${s}`),
                 ermUpdates: val(`erm-updates-${s}`),
@@ -884,6 +923,11 @@
             set(`contingency-fuel-${s}`, d.contingencyFuel);
             set(`additional-fuel-${s}`, d.additionalFuel);
             set(`alternate-airport-${s}`, d.alternateAirport);
+            set(`cabin-config-${s}`, d.cabinConfig);
+            set(`total-pax-${s}`, d.totalPax);
+            set(`infants-${s}`, d.infants);
+            set(`cabin-crew-${s}`, d.cabinCrew);
+            set(`special-pax-${s}`, d.specialPax);
             set(`mel-cdl-${s}`, d.melCdl);
             set(`airac-cycle-${s}`, d.airacCycle);
             set(`erm-updates-${s}`, d.ermUpdates);
@@ -918,6 +962,7 @@
                 documents: {
                     docPassport: document.getElementById('doc-passport').checked,
                     docVisa: document.getElementById('doc-visa').checked,
+                    docC2dVisa: document.getElementById('doc-c2d-visa').checked,
                     docCompanyId: document.getElementById('doc-company-id').checked,
                     docLicense: document.getElementById('doc-license').checked,
                     docMedical: document.getElementById('doc-medical').checked,
@@ -974,6 +1019,7 @@
                 populateSectorData(1, legacySector);
                 document.getElementById('doc-passport').checked = data.docPassport || false;
                 document.getElementById('doc-visa').checked = data.docVisa || false;
+                document.getElementById('doc-c2d-visa').checked = data.docC2dVisa || false;
                 document.getElementById('doc-company-id').checked = data.docCompanyId || false;
                 document.getElementById('doc-license').checked = data.docLicense || false;
                 document.getElementById('doc-medical').checked = data.docMedical || false;
@@ -993,6 +1039,7 @@
             if (data.documents) {
                 document.getElementById('doc-passport').checked = data.documents.docPassport || false;
                 document.getElementById('doc-visa').checked = data.documents.docVisa || false;
+                document.getElementById('doc-c2d-visa').checked = data.documents.docC2dVisa || false;
                 document.getElementById('doc-company-id').checked = data.documents.docCompanyId || false;
                 document.getElementById('doc-license').checked = data.documents.docLicense || false;
                 document.getElementById('doc-medical').checked = data.documents.docMedical || false;
