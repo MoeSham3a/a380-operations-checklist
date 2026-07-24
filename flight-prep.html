@@ -742,6 +742,14 @@
                                 <label class="form-label" for="cabin-crew-${s}">Cabin Crew Complement</label>
                                 <input type="text" id="cabin-crew-${s}" class="form-input" placeholder="18">
                             </div>
+                            <div class="form-group">
+                                <label class="form-label" for="crc-availability-${s}">CRC Availability</label>
+                                <select id="crc-availability-${s}" class="form-select form-input">
+                                    <option value="no">No</option>
+                                    <option value="main">Yes - Main Deck</option>
+                                    <option value="lower">Yes - Lower Deck</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="form-group" style="margin-top: var(--spacing-lg);">
                             <label class="form-label" for="special-pax-${s}">Special Passengers / Load Remarks</label>
@@ -883,6 +891,7 @@
                 totalPax: val(`total-pax-${s}`),
                 infants: val(`infants-${s}`),
                 cabinCrew: val(`cabin-crew-${s}`),
+                crcAvailability: val(`crc-availability-${s}`),
                 specialPax: val(`special-pax-${s}`),
                 melCdl: val(`mel-cdl-${s}`),
                 airacCycle: val(`airac-cycle-${s}`),
@@ -921,6 +930,7 @@
             set(`total-pax-${s}`, d.totalPax);
             set(`infants-${s}`, d.infants);
             set(`cabin-crew-${s}`, d.cabinCrew);
+            set(`crc-availability-${s}`, d.crcAvailability || 'no');
             set(`special-pax-${s}`, d.specialPax);
             set(`mel-cdl-${s}`, d.melCdl);
             set(`airac-cycle-${s}`, d.airacCycle);
