@@ -1589,6 +1589,83 @@ body::before {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+.qrh-panel {
+    background: #000000;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    font-family: 'Courier New', monospace;
+}
+
+.qrh-heading {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.qrh-heading::before {
+    content: '\2022  ';
+}
+
+.qrh-sub {
+    color: #4ade80;
+    font-weight: 600;
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+.qrh-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.qrh-list li {
+    color: #4ade80;
+    margin: var(--spacing-xs) 0;
+}
+
+.qrh-list li::before {
+    content: '\2022  ';
+}
+
+.qrh-table-wrap {
+    overflow-x: auto;
+    margin: var(--spacing-md) 0;
+}
+
+.qrh-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+}
+
+.qrh-table th,
+.qrh-table td {
+    border: 1px solid #3f3f3f;
+    color: #4ade80;
+    text-align: center;
+    padding: var(--spacing-sm);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.qrh-table th {
+    font-weight: 600;
+}
+
+.qrh-footnote {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: var(--spacing-md) 0 0 0;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+.qrh-footnote u {
+    text-decoration-color: #94a3b8;
+}
+
 .info-icon {
     display: inline-block;
     margin-left: var(--spacing-xs);
