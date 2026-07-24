@@ -3,10 +3,10 @@
    =========================== */
 :root {
     /* Colors matching main app */
-    --color-primary: #8B5CF6;
-    --color-primary-light: #A78BFA;
-    --color-primary-dark: #7C3AED;
-    --color-secondary: #3B82F6;
+    --color-primary: #C8102E;
+    --color-primary-light: #E23A52;
+    --color-primary-dark: #8E0B1F;
+    --color-secondary: #6E0817;
     --color-success: #10B981;
     --color-warning: #F59E0B;
     --color-danger: #EF4444;
@@ -70,8 +70,8 @@ body::before {
     right: 0;
     bottom: 0;
     background:
-        radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(200, 16, 46, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(110, 8, 23, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
 }
@@ -120,15 +120,15 @@ body::before {
     color: var(--color-text-secondary);
     text-decoration: none;
     padding: var(--spacing-sm) var(--spacing-lg);
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(200, 16, 46, 0.1);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     transition: all 0.3s ease;
     font-weight: 600;
 }
 
 .nav-link:hover {
-    background: rgba(139, 92, 246, 0.2);
+    background: rgba(200, 16, 46, 0.2);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -151,7 +151,7 @@ body::before {
     height: 50px;
     background: rgba(30, 41, 59, 0.8);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     color: var(--color-primary-light);
     font-size: 1.25rem;
@@ -162,10 +162,10 @@ body::before {
 }
 
 .control-btn:hover {
-    background: rgba(139, 92, 246, 0.2);
+    background: rgba(200, 16, 46, 0.2);
     border-color: var(--color-primary);
     transform: scale(1.1);
-    box-shadow: 0 6px 12px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 12px rgba(200, 16, 46, 0.4);
 }
 
 .control-btn:active {
@@ -185,7 +185,7 @@ body::before {
     gap: var(--spacing-xs);
     background: rgba(30, 41, 59, 0.8);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-xs) var(--spacing-sm);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
@@ -219,8 +219,8 @@ body::before {
 
 .search-nav-btn,
 .search-clear-btn {
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(200, 16, 46, 0.1);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     color: var(--color-primary-light);
     width: 28px;
@@ -233,7 +233,7 @@ body::before {
 
 .search-nav-btn:hover,
 .search-clear-btn:hover {
-    background: rgba(139, 92, 246, 0.25);
+    background: rgba(200, 16, 46, 0.25);
     border-color: var(--color-primary);
 }
 
@@ -320,8 +320,8 @@ body::before {
 
 /* Node level colors */
 .node-level-0 circle {
-    fill: #8B5CF6;
-    stroke: #A78BFA;
+    fill: #C8102E;
+    stroke: #E23A52;
 }
 
 .node-level-1 circle {
@@ -346,7 +346,7 @@ body::before {
 
 /* Link colors */
 .link {
-    stroke: rgba(139, 92, 246, 0.4);
+    stroke: rgba(200, 16, 46, 0.4);
 }
 
 /* Node with children indicator */

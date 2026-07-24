@@ -3,10 +3,10 @@
    =========================== */
 :root {
     /* Colors */
-    --color-primary: #8B5CF6;
-    --color-primary-light: #A78BFA;
-    --color-primary-dark: #7C3AED;
-    --color-secondary: #3B82F6;
+    --color-primary: #C8102E;
+    --color-primary-light: #E23A52;
+    --color-primary-dark: #8E0B1F;
+    --color-secondary: #6E0817;
     --color-success: #10B981;
     --color-danger: #EF4444;
 
@@ -20,7 +20,7 @@
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    --gradient-secondary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #E23A52 0%, #8E0B1F 100%);
     --gradient-background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
 
     /* Shadows */
@@ -28,7 +28,7 @@
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.2);
     --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
     --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.4);
-    --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.3);
+    --shadow-glow: 0 0 20px rgba(200, 16, 46, 0.3);
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -57,10 +57,10 @@
 /* Light Theme */
 [data-theme="light"] {
     /* Colors */
-    --color-primary: #7C3AED;
-    --color-primary-light: #8B5CF6;
-    --color-primary-dark: #6D28D9;
-    --color-secondary: #2563EB;
+    --color-primary: #C8102E;
+    --color-primary-light: #E23A52;
+    --color-primary-dark: #8E0B1F;
+    --color-secondary: #A3162E;
     --color-success: #059669;
     --color-danger: #DC2626;
 
@@ -68,21 +68,21 @@
     --color-bg-primary: #f8fafc;
     --color-bg-secondary: #ffffff;
     --color-bg-tertiary: #e2e8f0;
-    --color-text-primary: #0f172a;
-    --color-text-secondary: #334155;
-    --color-text-muted: #64748b;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #4b5563;
+    --color-text-muted: #71717a;
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    --gradient-secondary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-background: linear-gradient(180deg, #f8fafc 0%, #e0e7ff 100%);
+    --gradient-secondary: linear-gradient(135deg, #E23A52 0%, #8E0B1F 100%);
+    --gradient-background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
 
     /* Shadows */
     --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
     --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.2);
-    --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.2);
+    --shadow-glow: 0 0 20px rgba(200, 16, 46, 0.2);
 }
 
 /* ===========================
@@ -118,8 +118,8 @@ body::before {
     right: 0;
     bottom: 0;
     background:
-        radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(200, 16, 46, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(110, 8, 23, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
     transition: opacity var(--transition-base);
@@ -127,8 +127,8 @@ body::before {
 
 [data-theme="light"] body::before {
     background:
-        radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.08) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(200, 16, 46, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(163, 22, 46, 0.08) 0%, transparent 50%);
 }
 
 .container {
@@ -478,8 +478,8 @@ body::before {
 }
 
 .departure-input {
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(200, 16, 46, 0.1);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-xs) var(--spacing-sm);
     color: var(--text-primary);
@@ -492,7 +492,7 @@ body::before {
 .departure-input:focus {
     outline: none;
     border-color: var(--primary-color);
-    background: rgba(139, 92, 246, 0.15);
+    background: rgba(200, 16, 46, 0.15);
 }
 
 .departure-input::-webkit-calendar-picker-indicator {
@@ -592,7 +592,7 @@ body::before {
     left: var(--spacing-lg);
     right: var(--spacing-lg);
     height: 4px;
-    background: rgba(139, 92, 246, 0.2);
+    background: rgba(200, 16, 46, 0.2);
     border-radius: 2px;
 }
 
@@ -606,7 +606,7 @@ body::before {
     background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
     border-radius: 2px;
     transition: width 1s ease;
-    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 10px rgba(200, 16, 46, 0.5);
     max-width: calc(100% - (2 * var(--spacing-lg)));
     /* Prevent overflow */
 }
@@ -658,7 +658,7 @@ body::before {
     width: 12px;
     height: 12px;
     background: var(--bg-secondary);
-    border: 3px solid rgba(139, 92, 246, 0.5);
+    border: 3px solid rgba(200, 16, 46, 0.5);
     border-radius: 50%;
     position: absolute;
     top: 50%;
@@ -973,13 +973,13 @@ body::before {
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 12px rgba(200, 16, 46, 0.3);
     white-space: nowrap;
 }
 
 .next-checklist-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 20px rgba(200, 16, 46, 0.4);
 }
 
 .next-checklist-btn:active {
@@ -1003,7 +1003,7 @@ body::before {
 }
 
 .task-column:first-child {
-    border-right: 2px solid rgba(139, 92, 246, 0.2);
+    border-right: 2px solid rgba(200, 16, 46, 0.2);
     padding-right: var(--spacing-xl);
 }
 
@@ -1519,7 +1519,7 @@ body::before {
     max-height: 80vh;
     overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    border: 1px solid rgba(200, 16, 46, 0.2);
     animation: modalSlideIn 0.3s ease-out;
 }
 
@@ -1558,7 +1558,7 @@ body::before {
 }
 
 .modal-close:hover {
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
     color: var(--text-primary);
 }
 
@@ -1700,8 +1700,8 @@ body::before {
     flex-direction: column;
     align-items: center;
     gap: var(--spacing-xs);
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(200, 16, 46, 0.1);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-sm) var(--spacing-md);
     cursor: pointer;
@@ -1710,7 +1710,7 @@ body::before {
 }
 
 .toolkit-btn:hover {
-    background: rgba(139, 92, 246, 0.2);
+    background: rgba(200, 16, 46, 0.2);
     border-color: var(--primary-color);
     transform: translateY(-2px);
 }
@@ -1773,7 +1773,7 @@ body::before {
     display: flex;
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-lg);
-    border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+    border-bottom: 2px solid rgba(200, 16, 46, 0.2);
 }
 
 .converter-tab {
@@ -1818,7 +1818,7 @@ body::before {
 .converter-input {
     flex: 1;
     background: var(--bg-primary);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-sm) var(--spacing-md);
     color: var(--text-primary);
@@ -1855,7 +1855,7 @@ body::before {
 .calc-input {
     width: 100%;
     background: var(--bg-primary);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-sm) var(--spacing-md);
     color: var(--text-primary);
@@ -1885,7 +1885,7 @@ body::before {
 
 .calc-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 20px rgba(200, 16, 46, 0.4);
 }
 
 .calc-results {
@@ -1899,7 +1899,7 @@ body::before {
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-md);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
     border-radius: var(--radius-sm);
     border-left: 4px solid var(--primary-color);
 }
@@ -1920,7 +1920,7 @@ body::before {
 .isa-info {
     margin-top: var(--spacing-lg);
     padding: var(--spacing-md);
-    background: rgba(139, 92, 246, 0.05);
+    background: rgba(200, 16, 46, 0.05);
     border-radius: var(--radius-sm);
     border-left: 3px solid var(--primary-color);
 }
@@ -2063,11 +2063,11 @@ body::before {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    background: linear-gradient(135deg, #c8102e, #8E0B1F);
     color: white;
     padding: var(--spacing-lg);
     border-radius: var(--radius-lg);
-    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 20px 60px rgba(200, 16, 46, 0.5);
     z-index: 4000;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -2110,7 +2110,7 @@ body::before {
 
 .update-btn {
     background: white;
-    color: #8b5cf6;
+    color: #c8102e;
 }
 
 .update-btn:hover {
@@ -2189,7 +2189,7 @@ body::before {
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-md);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
     border: 2px solid var(--color-primary);
     border-radius: var(--radius-md);
     margin-top: var(--spacing-md);
@@ -2207,17 +2207,17 @@ body::before {
 @keyframes resultFlash {
     0% {
         transform: scale(1);
-        box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+        box-shadow: 0 0 0 rgba(200, 16, 46, 0);
     }
 
     50% {
         transform: scale(1.05);
-        box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+        box-shadow: 0 0 20px rgba(200, 16, 46, 0.6);
     }
 
     100% {
         transform: scale(1);
-        box-shadow: 0 0 0 rgba(139, 92, 246, 0);
+        box-shadow: 0 0 0 rgba(200, 16, 46, 0);
     }
 }
 
@@ -2308,7 +2308,7 @@ body::before {
 /* Section Divider */
 .calc-section-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(200, 16, 46, 0.3), transparent);
     margin: var(--spacing-lg) 0;
 }
 
@@ -2318,7 +2318,7 @@ body::before {
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-md);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: all var(--transition-base);
@@ -2326,7 +2326,7 @@ body::before {
 }
 
 .calc-section-header:hover {
-    background: rgba(139, 92, 246, 0.15);
+    background: rgba(200, 16, 46, 0.15);
     transform: translateX(4px);
 }
 
@@ -2350,7 +2350,7 @@ body::before {
 
 /* Extension Info Box */
 .fdp-ext-info-box {
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
     border: 2px solid var(--color-primary);
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
@@ -2389,11 +2389,11 @@ body::before {
 
 /* Light Theme Overrides for FDP Extension */
 [data-theme="light"] .calc-section-header {
-    background: rgba(139, 92, 246, 0.08);
+    background: rgba(200, 16, 46, 0.08);
 }
 
 [data-theme="light"] .fdp-ext-info-box {
-    background: rgba(139, 92, 246, 0.05);
+    background: rgba(200, 16, 46, 0.05);
 }
 
 [data-theme="light"] .info-note {
@@ -2410,7 +2410,7 @@ body::before {
     transform: translateX(-50%);
     background: rgba(30, 41, 59, 0.95);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-lg);
     padding: var(--spacing-md);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), var(--shadow-glow);
@@ -2426,7 +2426,7 @@ body::before {
 
 [data-theme="light"] .update-notification {
     background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(124, 58, 237, 0.3);
+    border-color: rgba(200, 16, 46, 0.3);
 }
 
 .update-content {
@@ -2553,7 +2553,7 @@ body::before {
     width: 100%;
     min-height: 400px;
     background: rgba(15, 23, 42, 0.4);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-lg);
     color: var(--color-text-primary);
@@ -2568,7 +2568,7 @@ body::before {
     outline: none;
     border-color: var(--color-primary);
     background: rgba(15, 23, 42, 0.6);
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
 }
 
 .save-notepad-btn {
@@ -2609,7 +2609,7 @@ body::before {
 
 .calc-display {
     background: rgba(15, 23, 42, 0.6);
-    border: 2px solid rgba(139, 92, 246, 0.3);
+    border: 2px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-lg);
     color: var(--color-text-primary);
@@ -2649,12 +2649,12 @@ body::before {
 }
 
 .calc-operator {
-    background: rgba(139, 92, 246, 0.2);
-    border-color: rgba(139, 92, 246, 0.4);
+    background: rgba(200, 16, 46, 0.2);
+    border-color: rgba(200, 16, 46, 0.4);
 }
 
 .calc-operator:hover {
-    background: rgba(139, 92, 246, 0.3);
+    background: rgba(200, 16, 46, 0.3);
 }
 
 .calc-clear {
@@ -2704,7 +2704,7 @@ body::before {
     -webkit-appearance: none;
     width: 24px;
     height: 24px;
-    border: 2px solid rgba(139, 92, 246, 0.5);
+    border: 2px solid rgba(200, 16, 46, 0.5);
     border-radius: 6px;
     background: rgba(15, 23, 42, 0.4);
     cursor: pointer;
@@ -2715,13 +2715,13 @@ body::before {
 
 .dm-checkbox:hover {
     border-color: var(--color-primary);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
 }
 
 .dm-checkbox:checked {
     background: var(--gradient-primary);
     border-color: var(--color-primary);
-    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 10px rgba(200, 16, 46, 0.5);
 }
 
 .dm-checkbox:checked::after {
@@ -2782,11 +2782,11 @@ body::before {
 /* Light theme support for checkboxes */
 [data-theme="light"] .dm-checkbox {
     background: rgba(255, 255, 255, 0.9);
-    border-color: rgba(124, 58, 237, 0.4);
+    border-color: rgba(200, 16, 46, 0.4);
 }
 
 [data-theme="light"] .dm-checkbox:hover {
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(200, 16, 46, 0.1);
 }
 
 [data-theme="light"] .dm-reset-btn {

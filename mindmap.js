@@ -1099,8 +1099,8 @@ function update(source) {
     nodeUpdate.select('circle')
         .attr('r', d => d.depth === 0 ? 12 : 8)
         .style('fill', d => {
-            if (d._children) return 'rgba(139, 92, 246, 0.7)';
-            if (d.depth === 0) return '#8B5CF6';
+            if (d._children) return 'rgba(200, 16, 46, 0.7)';
+            if (d.depth === 0) return '#C8102E';
             if (d.depth === 1) return '#3B82F6';
             if (d.depth === 2) return '#10B981';
             return '#F59E0B';
