@@ -24,6 +24,18 @@
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
 
+    <!-- Apply saved theme before paint to avoid a flash of the wrong theme -->
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('taskflow-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                }
+            } catch (error) { }
+        })();
+    </script>
+
     <style>
         .flight-prep-container {
             max-width: 1100px;
@@ -32,9 +44,9 @@
         }
 
         .prep-section {
-            background: rgba(30, 41, 59, 0.6);
+            background: var(--surface-60);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-10);
             border-radius: var(--radius-lg);
             padding: var(--spacing-xl);
             margin-bottom: var(--spacing-xl);
@@ -78,7 +90,7 @@
         .form-input,
         .form-textarea,
         .form-select {
-            background: rgba(15, 23, 42, 0.4);
+            background: var(--surface-strong-40);
             border: 1px solid rgba(200, 16, 46, 0.3);
             border-radius: var(--radius-md);
             padding: var(--spacing-md);
@@ -93,7 +105,7 @@
         .form-select:focus {
             outline: none;
             border-color: var(--color-primary);
-            background: rgba(15, 23, 42, 0.6);
+            background: var(--surface-strong-60);
             box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
         }
 
@@ -108,8 +120,8 @@
         }
 
         .form-select option {
-            background: #1e293b;
-            color: #f1f5f9;
+            background: var(--color-bg-secondary);
+            color: var(--color-text-primary);
         }
 
         .form-textarea {
@@ -119,9 +131,9 @@
         }
 
         .nav-header {
-            background: rgba(30, 41, 59, 0.6);
+            background: var(--surface-60);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-10);
             border-radius: var(--radius-xl);
             padding: var(--spacing-lg);
             margin-bottom: var(--spacing-xl);
@@ -338,7 +350,7 @@
 
         .sector-inner {
             padding: var(--spacing-lg);
-            background: rgba(15, 23, 42, 0.3);
+            background: var(--surface-strong-30);
             display: flex;
             flex-direction: column;
             gap: var(--spacing-lg);
@@ -346,8 +358,8 @@
 
         /* ── Multi-sector: sub-sections inside a sector ── */
         .sector-sub-section {
-            background: rgba(30, 41, 59, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--surface-60);
+            border: 1px solid var(--border-08);
             border-radius: var(--radius-lg);
             padding: var(--spacing-xl);
         }
@@ -401,7 +413,7 @@
             cursor: pointer;
             padding-bottom: var(--spacing-sm);
             margin-bottom: var(--spacing-md);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-10);
             transition: all var(--transition-base);
         }
 
@@ -455,7 +467,7 @@
             position: relative;
             padding-left: 1.5rem;
             margin-bottom: var(--spacing-xs);
-            color: #cbd5e1;
+            color: var(--color-text-secondary);
             /* slate-300 */
             font-size: 1rem;
             line-height: 1.5;
@@ -480,7 +492,7 @@
 
         .crew-sublist li::before {
             content: "◦";
-            color: #94a3b8;
+            color: var(--color-text-muted);
             /* lighter chevron for sublist */
             font-size: 1.1rem;
         }
@@ -501,8 +513,7 @@
         }
 
         .crew-note .note-text {
-            color: #f8fafc;
-            /* slate-50 */
+            color: var(--color-text-primary);
             font-size: 0.95rem;
             line-height: 1.5;
         }
@@ -539,7 +550,12 @@
         <!-- Header -->
         <header class="nav-header">
             <h1 class="nav-title">✈️ Flight Preparation</h1>
-            <a href="index.html" class="back-btn">← Back to Checklist</a>
+            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon" id="theme-icon">🌙</span>
+                </button>
+                <a href="index.html" class="back-btn">← Back to Checklist</a>
+            </div>
         </header>
 
         <!-- Sector Selector -->
@@ -1064,10 +1080,26 @@
         }
 
         // ─────────────────────────────────────────────
+        // Theme Toggle
+        // ─────────────────────────────────────────────
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            document.getElementById('theme-icon').textContent = next === 'dark' ? '🌙' : '☀️';
+            try {
+                localStorage.setItem('taskflow-theme', next);
+            } catch (error) { }
+        }
+
+        // ─────────────────────────────────────────────
         // Init
         // ─────────────────────────────────────────────
         window.addEventListener('DOMContentLoaded', () => {
             loadFlightPrep();
+            document.getElementById('theme-icon').textContent =
+                document.documentElement.getAttribute('data-theme') === 'light' ? '☀️' : '🌙';
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
         });
 
         // ─────────────────────────────────────────────

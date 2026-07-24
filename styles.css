@@ -18,6 +18,18 @@
     --color-text-secondary: #cbd5e1;
     --color-text-muted: #94a3b8;
 
+    /* Glass surface tiers (dark: slate-tinted) */
+    --surface-30: rgba(30, 41, 59, 0.3);
+    --surface-40: rgba(30, 41, 59, 0.4);
+    --surface-60: rgba(30, 41, 59, 0.6);
+    --surface-80: rgba(30, 41, 59, 0.8);
+    --surface-95: rgba(30, 41, 59, 0.95);
+    --surface-strong-30: rgba(15, 23, 42, 0.3);
+    --surface-strong-40: rgba(15, 23, 42, 0.4);
+    --surface-strong-60: rgba(15, 23, 42, 0.6);
+    --border-08: rgba(255, 255, 255, 0.08);
+    --border-10: rgba(255, 255, 255, 0.1);
+
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
     --gradient-secondary: linear-gradient(135deg, #E23A52 0%, #8E0B1F 100%);
@@ -71,6 +83,18 @@
     --color-text-primary: #1a1a1a;
     --color-text-secondary: #4b5563;
     --color-text-muted: #71717a;
+
+    /* Glass surface tiers (light: white-tinted) */
+    --surface-30: rgba(255, 255, 255, 0.5);
+    --surface-40: rgba(255, 255, 255, 0.6);
+    --surface-60: rgba(255, 255, 255, 0.75);
+    --surface-80: rgba(255, 255, 255, 0.9);
+    --surface-95: rgba(255, 255, 255, 0.97);
+    --surface-strong-30: rgba(226, 232, 240, 0.4);
+    --surface-strong-40: rgba(226, 232, 240, 0.5);
+    --surface-strong-60: rgba(226, 232, 240, 0.7);
+    --border-08: rgba(15, 23, 42, 0.08);
+    --border-10: rgba(15, 23, 42, 0.1);
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
@@ -160,9 +184,9 @@ body::before {
 }
 
 .header-content {
-    background: rgba(30, 41, 59, 0.6);
+    background: var(--surface-60);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-xl);
     padding: var(--spacing-sm);
     box-shadow: var(--shadow-lg);
@@ -328,9 +352,9 @@ body::before {
 .input-wrapper {
     display: flex;
     gap: var(--spacing-md);
-    background: rgba(30, 41, 59, 0.6);
+    background: var(--surface-60);
     backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--border-10);
     border-radius: var(--radius-lg);
     padding: var(--spacing-sm);
     transition: all var(--transition-base);
@@ -399,8 +423,8 @@ body::before {
 
 .filter-btn {
     flex: 1;
-    background: rgba(30, 41, 59, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-40);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-md);
     padding: var(--spacing-sm) var(--spacing-md);
     color: var(--color-text-secondary);
@@ -412,7 +436,7 @@ body::before {
 }
 
 .filter-btn:hover {
-    background: rgba(30, 41, 59, 0.6);
+    background: var(--surface-60);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -449,7 +473,7 @@ body::before {
 
 .clock-label {
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -471,7 +495,7 @@ body::before {
 
 .departure-label {
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -482,7 +506,7 @@ body::before {
     border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-xs) var(--spacing-sm);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-family: 'Courier New', monospace;
     font-size: 1rem;
     font-weight: 600;
@@ -491,7 +515,7 @@ body::before {
 
 .departure-input:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     background: rgba(200, 16, 46, 0.15);
 }
 
@@ -563,9 +587,9 @@ body::before {
 .timeline-section {
     margin: var(--spacing-lg) 0;
     padding: var(--spacing-lg);
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--surface-strong-60);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-lg);
     animation: slideDown 0.5s ease-out;
 }
@@ -603,7 +627,7 @@ body::before {
     transform: translateY(-50%);
     left: var(--spacing-lg);
     height: 4px;
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
     border-radius: 2px;
     transition: width 1s ease;
     box-shadow: 0 0 10px rgba(200, 16, 46, 0.5);
@@ -657,7 +681,7 @@ body::before {
 .milestone-marker {
     width: 12px;
     height: 12px;
-    background: var(--bg-secondary);
+    background: var(--color-bg-secondary);
     border: 3px solid rgba(200, 16, 46, 0.5);
     border-radius: 50%;
     position: absolute;
@@ -676,7 +700,7 @@ body::before {
 }
 
 .milestone-milestone:hover .milestone-marker {
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     transform: translate(-50%, -50%) scale(1.3);
 }
 
@@ -714,19 +738,19 @@ body::before {
 
 .milestone-name {
     font-size: 0.7rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     text-align: center;
     white-space: nowrap;
 }
 
 /* Completed milestone */
 .timeline-milestone.completed .milestone-marker {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .timeline-milestone.completed .milestone-time {
-    color: var(--primary-color);
+    color: var(--color-primary);
 }
 
 /* ===========================
@@ -890,8 +914,8 @@ body::before {
 .empty-state {
     text-align: center;
     padding: var(--spacing-2xl);
-    background: rgba(30, 41, 59, 0.3);
-    border: 2px dashed rgba(255, 255, 255, 0.1);
+    background: var(--surface-30);
+    border: 2px dashed var(--border-10);
     border-radius: var(--radius-xl);
     margin-bottom: var(--spacing-xl);
 }
@@ -965,10 +989,10 @@ body::before {
 
 .next-checklist-btn {
     padding: var(--spacing-sm) var(--spacing-lg);
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     border: none;
     border-radius: var(--radius-md);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
@@ -1012,9 +1036,9 @@ body::before {
 }
 
 .task-item {
-    background: rgba(30, 41, 59, 0.6);
+    background: var(--surface-60);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-lg);
     padding: var(--spacing-lg);
     display: flex;
@@ -1104,7 +1128,7 @@ body::before {
 }
 
 .task-btn {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--border-10);
     border: none;
     border-radius: var(--radius-sm);
     width: 32px;
@@ -1511,7 +1535,7 @@ body::before {
 
 .modal-content {
     position: relative;
-    background: var(--bg-secondary);
+    background: var(--color-bg-secondary);
     border-radius: var(--radius-lg);
     padding: var(--spacing-xl);
     max-width: 500px;
@@ -1546,7 +1570,7 @@ body::before {
     background: none;
     border: none;
     font-size: 2rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     cursor: pointer;
     width: 40px;
     height: 40px;
@@ -1559,7 +1583,7 @@ body::before {
 
 .modal-close:hover {
     background: rgba(200, 16, 46, 0.1);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
 }
 
 .modal-title {
@@ -1571,7 +1595,7 @@ body::before {
 }
 
 .modal-body {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     line-height: 1.6;
 }
 
@@ -1658,7 +1682,7 @@ body::before {
 }
 
 .qrh-footnote {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--border-08);
     color: #e2e8f0;
     padding: var(--spacing-sm) var(--spacing-md);
     margin: var(--spacing-md) 0 0 0;
@@ -1673,7 +1697,7 @@ body::before {
 .info-icon {
     display: inline-block;
     margin-left: var(--spacing-xs);
-    color: var(--primary-color);
+    color: var(--color-primary);
     font-size: 0.85em;
     cursor: pointer;
     opacity: 0.7;
@@ -1711,7 +1735,7 @@ body::before {
 
 .toolkit-btn:hover {
     background: rgba(200, 16, 46, 0.2);
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
     transform: translateY(-2px);
 }
 
@@ -1721,10 +1745,9 @@ body::before {
 
 .toolkit-label {
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     text-transform: uppercase;
-    color: #ffffff;
 }
 
 /* Mind map button link styling */
@@ -1781,7 +1804,7 @@ body::before {
     padding: var(--spacing-sm);
     background: none;
     border: none;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -1790,12 +1813,12 @@ body::before {
 }
 
 .converter-tab.active {
-    color: var(--primary-color);
-    border-bottom-color: var(--primary-color);
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
 }
 
 .converter-tab:hover {
-    color: var(--text-primary);
+    color: var(--color-text-primary);
 }
 
 /* Converter Sections */
@@ -1817,11 +1840,11 @@ body::before {
 
 .converter-input {
     flex: 1;
-    background: var(--bg-primary);
+    background: var(--color-bg-primary);
     border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-sm) var(--spacing-md);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.1rem;
     font-family: 'Courier New', monospace;
     font-weight: 600;
@@ -1829,12 +1852,12 @@ body::before {
 
 .converter-input:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
 }
 
 .converter-unit {
     min-width: 60px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     font-size: 0.95rem;
 }
@@ -1846,7 +1869,7 @@ body::before {
 
 .calc-label {
     display: block;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 0.9rem;
     font-weight: 600;
     margin-bottom: var(--spacing-xs);
@@ -1854,11 +1877,11 @@ body::before {
 
 .calc-input {
     width: 100%;
-    background: var(--bg-primary);
+    background: var(--color-bg-primary);
     border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-sm);
     padding: var(--spacing-sm) var(--spacing-md);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-size: 1.1rem;
     font-family: 'Courier New', monospace;
     font-weight: 600;
@@ -1866,16 +1889,16 @@ body::before {
 
 .calc-input:focus {
     outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--color-primary);
 }
 
 .calc-button {
     width: 100%;
     padding: var(--spacing-md);
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     border: none;
     border-radius: var(--radius-md);
-    color: var(--text-primary);
+    color: var(--color-text-primary);
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
@@ -1901,11 +1924,11 @@ body::before {
     padding: var(--spacing-md);
     background: rgba(200, 16, 46, 0.1);
     border-radius: var(--radius-sm);
-    border-left: 4px solid var(--primary-color);
+    border-left: 4px solid var(--color-primary);
 }
 
 .result-label {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
 }
 
@@ -1922,11 +1945,11 @@ body::before {
     padding: var(--spacing-md);
     background: rgba(200, 16, 46, 0.05);
     border-radius: var(--radius-sm);
-    border-left: 3px solid var(--primary-color);
+    border-left: 3px solid var(--color-primary);
 }
 
 .isa-note {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-size: 0.85rem;
     margin: 0;
     font-style: italic;
@@ -1942,7 +1965,7 @@ body::before {
 
 .pressure-unit {
     min-width: 50px;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
     font-weight: 600;
     font-size: 0.9rem;
 }
@@ -2141,8 +2164,8 @@ body::before {
 .fdp-toggle-btn {
     flex: 1;
     padding: var(--spacing-sm) var(--spacing-md);
-    background: rgba(30, 41, 59, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-40);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-md);
     color: var(--color-text-secondary);
     font-size: 1rem;
@@ -2153,7 +2176,7 @@ body::before {
 }
 
 .fdp-toggle-btn:hover {
-    background: rgba(30, 41, 59, 0.6);
+    background: var(--surface-60);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -2379,7 +2402,7 @@ body::before {
 
 .info-note {
     padding: var(--spacing-sm);
-    background: rgba(30, 41, 59, 0.3);
+    background: var(--surface-30);
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
     color: var(--color-text-secondary);
@@ -2408,7 +2431,7 @@ body::before {
     top: -100px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(30, 41, 59, 0.95);
+    background: var(--surface-95);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-lg);
@@ -2552,7 +2575,7 @@ body::before {
 .notepad-textarea {
     width: 100%;
     min-height: 400px;
-    background: rgba(15, 23, 42, 0.4);
+    background: var(--surface-strong-40);
     border: 1px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-lg);
@@ -2567,7 +2590,7 @@ body::before {
 .notepad-textarea:focus {
     outline: none;
     border-color: var(--color-primary);
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--surface-strong-60);
     box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
 }
 
@@ -2608,7 +2631,7 @@ body::before {
 }
 
 .calc-display {
-    background: rgba(15, 23, 42, 0.6);
+    background: var(--surface-strong-60);
     border: 2px solid rgba(200, 16, 46, 0.3);
     border-radius: var(--radius-md);
     padding: var(--spacing-lg);
@@ -2626,8 +2649,8 @@ body::before {
 }
 
 .calc-btn {
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-60);
+    border: 1px solid var(--border-10);
     border-radius: var(--radius-md);
     padding: var(--spacing-lg);
     color: var(--color-text-primary);
@@ -2639,7 +2662,7 @@ body::before {
 }
 
 .calc-btn:hover {
-    background: rgba(30, 41, 59, 0.8);
+    background: var(--surface-80);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -2706,7 +2729,7 @@ body::before {
     height: 24px;
     border: 2px solid rgba(200, 16, 46, 0.5);
     border-radius: 6px;
-    background: rgba(15, 23, 42, 0.4);
+    background: var(--surface-strong-40);
     cursor: pointer;
     position: relative;
     transition: all var(--transition-base);

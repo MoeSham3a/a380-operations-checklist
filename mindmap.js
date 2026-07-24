@@ -1044,6 +1044,11 @@ function initMindMap() {
     centerNode(root);
 }
 
+// Node text color follows the current theme (dark bg needs light text, and vice versa)
+function getTextColor() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? '#1a1a1a' : '#f1f5f9';
+}
+
 // Update function
 function update(source) {
     const duration = 750;
@@ -1076,7 +1081,7 @@ function update(source) {
         .attr('x', d => d.children || d._children ? -13 : 13)
         .attr('text-anchor', d => d.children || d._children ? 'end' : 'start')
         .style('fill-opacity', 1e-6)
-        .style('fill', '#f1f5f9')
+        .style('fill', getTextColor())
         .each(function (d) {
             const lines = d.data.name.split('\n').map(l => l.trim()).filter(Boolean);
             const lineHeight = 32;
@@ -1109,6 +1114,7 @@ function update(source) {
 
     nodeUpdate.select('text')
         .style('fill-opacity', 1)
+        .style('fill', getTextColor())
         .style('font-weight', d => d.depth === 0 ? 700 : d.depth === 1 ? 600 : 500)
         .style('font-size', d => d.depth === 0 ? '30px' : '26px');
 
@@ -1372,6 +1378,24 @@ document.getElementById('search-clear').addEventListener('click', clearSearch);
 
 // Node ID counter
 let i = 0;
+
+// ===========================
+// Theme Toggle
+// ===========================
+function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    document.getElementById('theme-icon').textContent = next === 'dark' ? '🌙' : '☀️';
+    try {
+        localStorage.setItem('taskflow-theme', next);
+    } catch (error) { }
+    if (root) update(root);
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+document.getElementById('theme-icon').textContent =
+    document.documentElement.getAttribute('data-theme') === 'light' ? '☀️' : '🌙';
 
 // Initialize on load
 window.addEventListener('DOMContentLoaded', initMindMap);

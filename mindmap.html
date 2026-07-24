@@ -16,6 +16,18 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="mindmap.css">
+
+    <!-- Apply saved theme before paint to avoid a flash of the wrong theme -->
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('taskflow-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                }
+            } catch (error) { }
+        })();
+    </script>
 </head>
 
 <body>
@@ -27,6 +39,9 @@
                 <h1 class="app-title">Flight Operations Workflow</h1>
             </div>
             <div class="nav-section">
+                <button id="theme-toggle" class="control-btn" title="Toggle theme" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
                 <a href="index.html" class="nav-link">← Back to Checklist</a>
             </div>
         </div>
