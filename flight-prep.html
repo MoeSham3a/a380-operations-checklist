@@ -568,14 +568,8 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">
-                        <input type="checkbox" id="doc-visa" class="doc-checkbox">
-                        <span class="doc-label-text">Visa (if required)</span>
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">
                         <input type="checkbox" id="doc-c2d-visa" class="doc-checkbox">
-                        <span class="doc-label-text">C2/D US Visa</span>
+                        <span class="doc-label-text">C2/D US Visa *</span>
                     </label>
                 </div>
                 <div class="form-group">
@@ -961,7 +955,6 @@
                 sectors,
                 documents: {
                     docPassport: document.getElementById('doc-passport').checked,
-                    docVisa: document.getElementById('doc-visa').checked,
                     docC2dVisa: document.getElementById('doc-c2d-visa').checked,
                     docCompanyId: document.getElementById('doc-company-id').checked,
                     docLicense: document.getElementById('doc-license').checked,
@@ -1018,7 +1011,6 @@
                 renderSectors(1);
                 populateSectorData(1, legacySector);
                 document.getElementById('doc-passport').checked = data.docPassport || false;
-                document.getElementById('doc-visa').checked = data.docVisa || false;
                 document.getElementById('doc-c2d-visa').checked = data.docC2dVisa || false;
                 document.getElementById('doc-company-id').checked = data.docCompanyId || false;
                 document.getElementById('doc-license').checked = data.docLicense || false;
@@ -1038,7 +1030,6 @@
             // Documents
             if (data.documents) {
                 document.getElementById('doc-passport').checked = data.documents.docPassport || false;
-                document.getElementById('doc-visa').checked = data.documents.docVisa || false;
                 document.getElementById('doc-c2d-visa').checked = data.documents.docC2dVisa || false;
                 document.getElementById('doc-company-id').checked = data.documents.docCompanyId || false;
                 document.getElementById('doc-license').checked = data.documents.docLicense || false;
