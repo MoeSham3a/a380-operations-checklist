@@ -151,6 +151,7 @@ const checklistInfo = {
     },
     'Unreliable Airspeed': {
         title: 'Unreliable Airspeed',
+        wide: true,
         content: `
             <div class="qrh-panel">
                 <p class="qrh-heading">If above FL 250, and if no air data reliable:</p>
@@ -730,10 +731,12 @@ function openInfoModal(itemName) {
     const modal = document.getElementById('info-modal');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
+    const content = modal.querySelector('.modal-content');
 
     if (checklistInfo[itemName]) {
         title.textContent = checklistInfo[itemName].title;
         body.innerHTML = checklistInfo[itemName].content;
+        content.classList.toggle('modal-content-wide', !!checklistInfo[itemName].wide);
         modal.classList.remove('hidden');
     }
 }

@@ -1523,6 +1523,10 @@ body::before {
     animation: modalSlideIn 0.3s ease-out;
 }
 
+.modal-content-wide {
+    max-width: 760px;
+}
+
 @keyframes modalSlideIn {
     from {
         opacity: 0;
@@ -1644,8 +1648,8 @@ body::before {
     border: 1px solid #3f3f3f;
     color: #4ade80;
     text-align: center;
-    padding: var(--spacing-sm);
-    font-size: 0.9rem;
+    padding: var(--spacing-md) var(--spacing-sm);
+    font-size: 1rem;
     white-space: nowrap;
 }
 
