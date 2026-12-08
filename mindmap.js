@@ -1053,6 +1053,11 @@ function initMindMap() {
     centerNode(root);
 }
 
+// Node text color follows the current theme (dark bg needs light text, and vice versa)
+function getTextColor() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? '#1a1a1a' : '#f1f5f9';
+}
+
 // Update function
 function update(source) {
     const duration = 750;
@@ -1085,7 +1090,7 @@ function update(source) {
         .attr('x', d => d.children || d._children ? -13 : 13)
         .attr('text-anchor', d => d.children || d._children ? 'end' : 'start')
         .style('fill-opacity', 1e-6)
-        .style('fill', '#f1f5f9')
+        .style('fill', getTextColor())
         .each(function (d) {
             const lines = d.data.name.split('\n').map(l => l.trim()).filter(Boolean);
             const lineHeight = 32;
@@ -1108,8 +1113,8 @@ function update(source) {
     nodeUpdate.select('circle')
         .attr('r', d => d.depth === 0 ? 12 : 8)
         .style('fill', d => {
-            if (d._children) return 'rgba(139, 92, 246, 0.7)';
-            if (d.depth === 0) return '#8B5CF6';
+            if (d._children) return 'rgba(200, 16, 46, 0.7)';
+            if (d.depth === 0) return '#C8102E';
             if (d.depth === 1) return '#3B82F6';
             if (d.depth === 2) return '#10B981';
             return '#F59E0B';
@@ -1118,6 +1123,7 @@ function update(source) {
 
     nodeUpdate.select('text')
         .style('fill-opacity', 1)
+        .style('fill', getTextColor())
         .style('font-weight', d => d.depth === 0 ? 700 : d.depth === 1 ? 600 : 500)
         .style('font-size', d => d.depth === 0 ? '30px' : '26px');
 
@@ -1255,8 +1261,150 @@ document.getElementById('collapse-all').addEventListener('click', () => {
     update(root);
 });
 
+// ===========================
+// Search
+// ===========================
+let searchMatches = [];
+let searchMatchIndex = -1;
+let searchDebounceTimer = null;
+
+// Walk the full hierarchy, including nodes currently folded away in _children
+function walkAll(node, callback) {
+    callback(node);
+    const kids = node.children || node._children;
+    if (kids) kids.forEach(child => walkAll(child, callback));
+}
+
+// Reveal a node by expanding all of its collapsed ancestors
+function expandAncestors(d) {
+    let p = d.parent;
+    while (p) {
+        if (p._children) {
+            p.children = p._children;
+            p._children = null;
+        }
+        p = p.parent;
+    }
+}
+
+function clearHighlights() {
+    g.selectAll('g.node').classed('search-match', false).classed('search-focused', false);
+}
+
+function updateSearchCount() {
+    const countEl = document.getElementById('search-count');
+    const hasQuery = document.getElementById('search-input').value.trim().length > 0;
+    if (!hasQuery) {
+        countEl.textContent = '';
+    } else if (searchMatches.length === 0) {
+        countEl.textContent = '0 / 0';
+    } else {
+        countEl.textContent = `${searchMatchIndex + 1} / ${searchMatches.length}`;
+    }
+}
+
+function focusMatch() {
+    g.selectAll('g.node').classed('search-focused', false);
+    if (searchMatchIndex < 0 || searchMatchIndex >= searchMatches.length) return;
+    const target = searchMatches[searchMatchIndex];
+    g.selectAll('g.node').filter(d => d === target).classed('search-focused', true);
+    centerNode(target);
+}
+
+function performSearch(query) {
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+        searchMatches = [];
+        searchMatchIndex = -1;
+        clearHighlights();
+        updateSearchCount();
+        return;
+    }
+
+    searchMatches = [];
+    walkAll(root, d => {
+        if (d.data.name.toLowerCase().includes(q)) {
+            searchMatches.push(d);
+        }
+    });
+
+    searchMatches.forEach(expandAncestors);
+    update(root);
+
+    clearHighlights();
+    g.selectAll('g.node').classed('search-match', d => searchMatches.includes(d));
+
+    searchMatchIndex = searchMatches.length > 0 ? 0 : -1;
+    focusMatch();
+    updateSearchCount();
+}
+
+function nextMatch() {
+    if (searchMatches.length === 0) return;
+    searchMatchIndex = (searchMatchIndex + 1) % searchMatches.length;
+    focusMatch();
+    updateSearchCount();
+}
+
+function prevMatch() {
+    if (searchMatches.length === 0) return;
+    searchMatchIndex = (searchMatchIndex - 1 + searchMatches.length) % searchMatches.length;
+    focusMatch();
+    updateSearchCount();
+}
+
+function clearSearch() {
+    document.getElementById('search-input').value = '';
+    searchMatches = [];
+    searchMatchIndex = -1;
+    clearHighlights();
+    updateSearchCount();
+}
+
+document.getElementById('search-input').addEventListener('input', (e) => {
+    clearTimeout(searchDebounceTimer);
+    const value = e.target.value;
+    searchDebounceTimer = setTimeout(() => performSearch(value), 200);
+});
+
+document.getElementById('search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.shiftKey) {
+            prevMatch();
+        } else {
+            nextMatch();
+        }
+    } else if (e.key === 'Escape') {
+        clearSearch();
+    }
+});
+
+document.getElementById('search-next').addEventListener('click', nextMatch);
+document.getElementById('search-prev').addEventListener('click', prevMatch);
+document.getElementById('search-clear').addEventListener('click', clearSearch);
+
 // Node ID counter
 let i = 0;
+
+// ===========================
+// Theme Toggle
+// ===========================
+function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    document.getElementById('theme-icon').textContent = next === 'dark' ? '🌙' : '☀️';
+    try {
+        localStorage.setItem('taskflow-theme', next);
+    } catch (error) { }
+    if (root) update(root);
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+document.getElementById('theme-icon').textContent =
+    document.documentElement.getAttribute('data-theme') === 'light' ? '☀️' : '🌙';
 
 // Initialize on load
 window.addEventListener('DOMContentLoaded', initMindMap);

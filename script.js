@@ -149,6 +149,34 @@ const checklistInfo = {
             </span>
         `
     },
+    'Unreliable Airspeed': {
+        title: 'Unreliable Airspeed',
+        wide: true,
+        content: `
+            <div class="qrh-panel">
+                <p class="qrh-heading">If above FL 250, and if no air data reliable:</p>
+                <p class="qrh-sub">FOR CRUISE :</p>
+                <ul class="qrh-list">
+                    <li>PITCH TRGT : 3&deg;</li>
+                    <li>ALL ENG THR : THR (%) FROM TABLE</li>
+                </ul>
+                <div class="qrh-table-wrap">
+                    <table class="qrh-table">
+                        <thead>
+                            <tr><th>FL</th><th>570 T</th><th>470 T</th><th>370 T</th><th>270 T</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>250</td><td>64 %<br>305 KT</td><td>52 %<br>275 KT</td><td>42 %<br>245 KT</td><td>34 %<br>205 KT</td></tr>
+                            <tr><td>300</td><td>74 %<br>300 KT</td><td>62 %<br>270 KT</td><td>50 %<br>245 KT</td><td>40 %<br>205 KT</td></tr>
+                            <tr><td>350</td><td>90 %<br>285 KT</td><td>74 %<br>265 KT</td><td>60 %<br>245 KT</td><td>48 %<br>205 KT</td></tr>
+                            <tr><td>400</td><td>/<br>/</td><td>96 %<br>255 KT</td><td>76 %<br>235 KT</td><td>60 %<br>205 KT</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="qrh-footnote">The variation of <u>THR</u> and speed values is linear.</p>
+            </div>
+        `
+    },
     // Add more items as needed
 };
 
@@ -706,10 +734,12 @@ function openInfoModal(itemName) {
     const modal = document.getElementById('info-modal');
     const title = document.getElementById('modal-title');
     const body = document.getElementById('modal-body');
+    const content = modal.querySelector('.modal-content');
 
     if (checklistInfo[itemName]) {
         title.textContent = checklistInfo[itemName].title;
         body.innerHTML = checklistInfo[itemName].content;
+        content.classList.toggle('modal-content-wide', !!checklistInfo[itemName].wide);
         modal.classList.remove('hidden');
     }
 }
