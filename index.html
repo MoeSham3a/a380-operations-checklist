@@ -697,6 +697,10 @@
                     <span class="toolkit-icon">😴</span>
                     <span class="toolkit-label">Split Rest</span>
                 </button>
+                <button class="toolkit-btn" onclick="openToolkit('handover')" aria-label="Handover Briefing">
+                    <span class="toolkit-icon">🤝</span>
+                    <span class="toolkit-label">Handover Briefing</span>
+                </button>
                 <a href="mindmap.html" class="toolkit-btn mindmap-btn" aria-label="Workflow Mind Map">
                     <span class="toolkit-icon">🗺️</span>
                     <span class="toolkit-label">Workflow</span>
@@ -715,7 +719,7 @@
 
     <!-- Toolkit Modals -->
     <div id="toolkit-modal" class="modal hidden">
-        <div class="modal-overlay"></div>
+        <div class="modal-overlay" onclick="closeToolkit()"></div>
         <div class="modal-content toolkit-content">
             <button class="modal-close" onclick="closeToolkit()" aria-label="Close">×</button>
 
@@ -1108,6 +1112,145 @@
                     <p class="isa-note">📋 Formula: (Total - 1hr) ÷ 2<br>
                         💡 Unequal split gives more rest to the pilot flying first leg</p>
                 </div>
+            </div>
+
+            <!-- Handover Briefing -->
+            <div id="handover-toolkit" class="toolkit-panel hidden">
+                <h3 class="toolkit-title">🤝 Handover Briefing</h3>
+
+                <div class="handover-progress-bar-wrap">
+                    <div class="handover-progress-meta">
+                        <span class="handover-progress-label">Briefing Progress</span>
+                        <span id="handover-progress-text" class="handover-progress-count">0 / 6</span>
+                    </div>
+                    <div class="handover-progress-track">
+                        <div id="handover-progress-fill" class="handover-progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="handover-list">
+                    <!-- 1 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-1"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-1">
+                                <span class="handover-number">1</span>
+                                <span class="handover-text">Aeroplane position, cleared route, ETA next waypoint, FL</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-1"
+                                onclick="toggleHandoverNote(1)" aria-label="Toggle notes for item 1"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-1">
+                            <textarea id="handover-note-1" class="handover-note-input" rows="2"
+                                placeholder="Position, cleared route, next WPT ETA, FL..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-2"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-2">
+                                <span class="handover-number">2</span>
+                                <span class="handover-text">ATC/FIR environment, boundaries, clearances and/or restrictions</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-2"
+                                onclick="toggleHandoverNote(2)" aria-label="Toggle notes for item 2"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-2">
+                            <textarea id="handover-note-2" class="handover-note-input" rows="2"
+                                placeholder="FIR boundaries, frequencies, CPDLC, speed/level restrictions..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-3"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-3">
+                                <span class="handover-number">3</span>
+                                <span class="handover-text">Any threats and mitigations, such as terrain and weather</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-3"
+                                onclick="toggleHandoverNote(3)" aria-label="Toggle notes for item 3"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-3">
+                            <textarea id="handover-note-3" class="handover-note-input" rows="2"
+                                placeholder="Terrain/driftdown, CBs, turbulence, icing, NOTAMs &amp; mitigations..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-4"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-4">
+                                <span class="handover-number">4</span>
+                                <span class="handover-text">Destination and alternate aerodrome weather</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-4"
+                                onclick="toggleHandoverNote(4)" aria-label="Toggle notes for item 4"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-4">
+                            <textarea id="handover-note-4" class="handover-note-input" rows="2"
+                                placeholder="Destination &amp; alternate METAR/TAF, minima, runway/approach..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-5"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-5">
+                                <span class="handover-number">5</span>
+                                <span class="handover-text">In-flight fuel check and flight progress status</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-5"
+                                onclick="toggleHandoverNote(5)" aria-label="Toggle notes for item 5"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-5">
+                            <textarea id="handover-note-5" class="handover-note-input" rows="2"
+                                placeholder="FOB vs planned, EFOB at dest, time/track progress..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="handover-item">
+                        <div class="handover-item-header">
+                            <input type="checkbox" class="dm-checkbox handover-checkbox" id="handover-check-6"
+                                onchange="saveHandoverState()">
+                            <label for="handover-check-6">
+                                <span class="handover-number">6</span>
+                                <span class="handover-text">Aeroplane status</span>
+                            </label>
+                            <button type="button" class="handover-note-btn" id="handover-note-btn-6"
+                                onclick="toggleHandoverNote(6)" aria-label="Toggle notes for item 6"
+                                title="Add/view notes">📝</button>
+                        </div>
+                        <div class="handover-note-panel" id="handover-note-panel-6">
+                            <textarea id="handover-note-6" class="handover-note-input" rows="2"
+                                placeholder="MEL/CDL, ECAM messages, systems/automation status..."
+                                oninput="saveHandoverState()"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="dm-reset-btn" onclick="resetHandoverBriefing()">↺ Reset Handover Briefing</button>
             </div>
         </div>
     </div>

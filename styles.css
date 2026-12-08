@@ -2842,3 +2842,211 @@ body::before {
 [data-theme="light"] .dm-action-step { background: rgba(220,38,38,0.06); color: #1e293b; border-color: rgba(220,38,38,0.25); }
 [data-theme="light"] .dm-action-label { color: #92400e; }
 [data-theme="light"] .dm-action-detail { color: #b45309; }
+
+/* ===========================
+   Handover Briefing Toolkit
+   =========================== */
+.handover-progress-bar-wrap {
+    margin-bottom: var(--spacing-md);
+    padding: 10px 14px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: var(--radius-md);
+}
+
+.handover-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.handover-progress-label {
+    color: var(--color-text-secondary);
+}
+
+.handover-progress-count {
+    color: #fbbf24;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+}
+
+.handover-progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.handover-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.25s ease;
+}
+
+.handover-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.handover-item {
+    display: flex;
+    flex-direction: column;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.handover-item:hover {
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
+    border-left-color: var(--color-primary-light);
+}
+
+.handover-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+}
+
+.handover-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+}
+
+.handover-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    border-radius: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.35);
+}
+
+.handover-text {
+    flex: 1;
+    color: var(--color-text-primary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.handover-checkbox:checked::after {
+    content: '\2713';
+}
+
+.handover-item input[type="checkbox"]:checked ~ label .handover-text {
+    text-decoration: line-through;
+    opacity: 0.55;
+    color: var(--color-text-muted);
+}
+
+.handover-note-btn {
+    margin-left: auto;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    border-radius: 8px;
+    color: var(--color-text-primary);
+    font-size: 0.85rem;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.handover-note-btn:hover {
+    background: rgba(139, 92, 246, 0.28);
+    border-color: var(--color-primary);
+}
+
+.handover-note-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary-light);
+}
+
+.handover-note-btn.has-note {
+    border-color: #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+}
+
+.handover-note-panel {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 14px;
+    transition: max-height 0.25s ease, padding 0.2s ease;
+}
+
+.handover-note-panel.open {
+    max-height: 180px;
+    padding: 0 14px 12px 14px;
+}
+
+.handover-note-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    resize: vertical;
+}
+
+.handover-note-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18);
+}
+
+.handover-note-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+[data-theme="light"] .handover-progress-bar-wrap {
+    background: rgba(124, 58, 237, 0.08);
+    border-color: rgba(124, 58, 237, 0.2);
+}
+
+[data-theme="light"] .handover-progress-track {
+    background: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .handover-progress-count {
+    color: #b45309;
+}
+
+[data-theme="light"] .handover-item {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(124, 58, 237, 0.2);
+    border-left-color: var(--color-primary);
+}
+
+[data-theme="light"] .handover-note-input {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+}

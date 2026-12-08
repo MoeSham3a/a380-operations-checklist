@@ -207,6 +207,9 @@ function init() {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closeInfoModal();
+            closeToolkit();
+            closeDecisionMakingChecklist();
+            closeDepartureChangeChecklist();
         }
     });
     // Start UTC clock
@@ -1072,6 +1075,11 @@ function openToolkit(toolType) {
         if (toolType === 'densalt') {
             setupPressureInputs();
         }
+
+        // Load handover briefing state if opening handover
+        if (toolType === 'handover') {
+            loadHandoverState();
+        }
     }
 }
 
@@ -1573,13 +1581,126 @@ function resetDCChecklist() {
     saveDCChecklistState();
 }
 
-// Make globally accessible
+// Make checklist state functions globally accessible
 window.saveDMChecklistState = saveDMChecklistState;
 window.loadDMChecklistState = loadDMChecklistState;
 window.resetDMChecklist = resetDMChecklist;
 window.saveDCChecklistState = saveDCChecklistState;
 window.loadDCChecklistState = loadDCChecklistState;
 window.resetDCChecklist = resetDCChecklist;
+
+// ===========================
+// Handover Briefing State Management
+// ===========================
+const HANDOVER_CHECKS_KEY = 'handover-briefing-checks';
+const HANDOVER_NOTES_KEY = 'handover-briefing-notes';
+const HANDOVER_ITEM_COUNT = 6;
+
+function updateHandoverProgress() {
+    const checkboxes = document.querySelectorAll('.handover-checkbox');
+    const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+    const progressText = document.getElementById('handover-progress-text');
+    const progressFill = document.getElementById('handover-progress-fill');
+
+    if (progressText) {
+        progressText.textContent = `${checkedCount} / ${HANDOVER_ITEM_COUNT}`;
+    }
+    if (progressFill) {
+        const pct = Math.round((checkedCount / HANDOVER_ITEM_COUNT) * 100);
+        progressFill.style.width = `${pct}%`;
+    }
+}
+
+function updateHandoverNoteIndicators() {
+    for (let i = 1; i <= HANDOVER_ITEM_COUNT; i++) {
+        const input = document.getElementById(`handover-note-${i}`);
+        const btn = document.getElementById(`handover-note-btn-${i}`);
+        if (input && btn) {
+            btn.classList.toggle('has-note', input.value.trim().length > 0);
+        }
+    }
+}
+
+function saveHandoverState() {
+    const checks = {};
+    const notes = {};
+
+    for (let i = 1; i <= HANDOVER_ITEM_COUNT; i++) {
+        const cb = document.getElementById(`handover-check-${i}`);
+        const note = document.getElementById(`handover-note-${i}`);
+        if (cb) checks[cb.id] = cb.checked;
+        if (note) notes[note.id] = note.value;
+    }
+
+    try {
+        localStorage.setItem(HANDOVER_CHECKS_KEY, JSON.stringify(checks));
+        localStorage.setItem(HANDOVER_NOTES_KEY, JSON.stringify(notes));
+    } catch (error) {
+        console.error('Error saving handover briefing state:', error);
+    }
+
+    updateHandoverProgress();
+    updateHandoverNoteIndicators();
+}
+
+function loadHandoverState() {
+    try {
+        const storedChecks = localStorage.getItem(HANDOVER_CHECKS_KEY);
+        if (storedChecks) {
+            const checks = JSON.parse(storedChecks);
+            Object.keys(checks).forEach(id => {
+                const cb = document.getElementById(id);
+                if (cb) cb.checked = Boolean(checks[id]);
+            });
+        }
+
+        const storedNotes = localStorage.getItem(HANDOVER_NOTES_KEY);
+        if (storedNotes) {
+            const notes = JSON.parse(storedNotes);
+            Object.keys(notes).forEach(id => {
+                const note = document.getElementById(id);
+                if (note) note.value = notes[id] || '';
+            });
+        }
+    } catch (error) {
+        console.error('Error loading handover briefing state:', error);
+    }
+
+    updateHandoverProgress();
+    updateHandoverNoteIndicators();
+}
+
+function toggleHandoverNote(num) {
+    const panel = document.getElementById(`handover-note-panel-${num}`);
+    const btn = document.getElementById(`handover-note-btn-${num}`);
+    const input = document.getElementById(`handover-note-${num}`);
+    if (!panel) return;
+
+    const isOpen = panel.classList.toggle('open');
+    if (btn) btn.classList.toggle('active', isOpen);
+    if (isOpen && input) {
+        input.focus();
+    }
+}
+
+function resetHandoverBriefing() {
+    for (let i = 1; i <= HANDOVER_ITEM_COUNT; i++) {
+        const cb = document.getElementById(`handover-check-${i}`);
+        const note = document.getElementById(`handover-note-${i}`);
+        const panel = document.getElementById(`handover-note-panel-${i}`);
+        const btn = document.getElementById(`handover-note-btn-${i}`);
+        if (cb) cb.checked = false;
+        if (note) note.value = '';
+        if (panel) panel.classList.remove('open');
+        if (btn) btn.classList.remove('active');
+    }
+    saveHandoverState();
+}
+
+window.saveHandoverState = saveHandoverState;
+window.loadHandoverState = loadHandoverState;
+window.toggleHandoverNote = toggleHandoverNote;
+window.resetHandoverBriefing = resetHandoverBriefing;
 
 // ===========================
 // Utility Functions

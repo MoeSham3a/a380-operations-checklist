@@ -118,6 +118,17 @@
             font-family: 'Courier New', monospace;
         }
 
+        .cabin-textarea {
+            min-height: 82px;
+        }
+
+        .cabin-field-stack {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
         .nav-header {
             background: rgba(30, 41, 59, 0.6);
             backdrop-filter: blur(10px);
@@ -797,6 +808,51 @@
                         </div>
                     </div>
 
+                    <!-- Cabin Crew Briefing -->
+                    <div class="sector-sub-section">
+                        <h3 class="sub-section-title">🧑‍✈️ Cabin Crew Briefing</h3>
+                        <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                            <label class="form-label" for="cabin-crew-roles-${s}">Crew Introduction and Roles</label>
+                            <textarea id="cabin-crew-roles-${s}" class="form-textarea cabin-textarea"
+                                placeholder="Capt, FO, Relief Crew, Purser / Cabin Crew in charge &amp; operating roles..."></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-taxi-time-${s}">Taxi Time</label>
+                                <input type="text" id="cabin-taxi-time-${s}" class="form-input" placeholder="e.g. 15 min">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-cruise-level-${s}">Cruise Level</label>
+                                <input type="text" id="cabin-cruise-level-${s}" class="form-input" placeholder="e.g. FL350 / Step FL390">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-turbulence-${s}">Turbulence</label>
+                                <input type="text" id="cabin-turbulence-${s}" class="form-input" placeholder="e.g. Light-Mod FL340–360">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-flight-time-${s}">Flight Time</label>
+                                <input type="text" id="cabin-flight-time-${s}" class="form-input" placeholder="e.g. 07:35">
+                            </div>
+                        </div>
+                        <div class="cabin-field-stack">
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-cockpit-door-${s}">Cockpit Door Policy</label>
+                                <textarea id="cabin-cockpit-door-${s}" class="form-textarea cabin-textarea"
+                                    placeholder="Door locking/entry procedures, two-person rule, chime/interphone protocol..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-security-dest-${s}">Security Requirements at Destination</label>
+                                <textarea id="cabin-security-dest-${s}" class="form-textarea cabin-textarea"
+                                    placeholder="Destination security procedures, cabin search/sweep, boarding &amp; ground handling checks..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cabin-additional-${s}">Additional Considerations</label>
+                                <textarea id="cabin-additional-${s}" class="form-textarea cabin-textarea"
+                                    placeholder="e.g. Remote areas, crew going home, medical/VIP/special pax, rest coordination..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
                 </div><!-- /sector-inner -->
             </div><!-- /sector-block -->
             `;
@@ -859,7 +915,15 @@
                 weather: val(`weather-${s}`),
                 companyNotices: val(`company-notices-${s}`),
                 threats: val(`threats-${s}`),
-                restStrategy: val(`rest-strategy-${s}`)
+                restStrategy: val(`rest-strategy-${s}`),
+                cabinCrewRoles: val(`cabin-crew-roles-${s}`),
+                cabinTaxiTime: val(`cabin-taxi-time-${s}`),
+                cabinCruiseLevel: val(`cabin-cruise-level-${s}`),
+                cabinTurbulence: val(`cabin-turbulence-${s}`),
+                cabinFlightTime: val(`cabin-flight-time-${s}`),
+                cabinCockpitDoor: val(`cabin-cockpit-door-${s}`),
+                cabinSecurityDest: val(`cabin-security-dest-${s}`),
+                cabinAdditional: val(`cabin-additional-${s}`)
             };
         }
 
@@ -893,6 +957,14 @@
             set(`company-notices-${s}`, d.companyNotices);
             set(`threats-${s}`, d.threats);
             set(`rest-strategy-${s}`, d.restStrategy);
+            set(`cabin-crew-roles-${s}`, d.cabinCrewRoles);
+            set(`cabin-taxi-time-${s}`, d.cabinTaxiTime);
+            set(`cabin-cruise-level-${s}`, d.cabinCruiseLevel);
+            set(`cabin-turbulence-${s}`, d.cabinTurbulence);
+            set(`cabin-flight-time-${s}`, d.cabinFlightTime);
+            set(`cabin-cockpit-door-${s}`, d.cabinCockpitDoor);
+            set(`cabin-security-dest-${s}`, d.cabinSecurityDest);
+            set(`cabin-additional-${s}`, d.cabinAdditional);
         }
 
         function populateSectors(sectorsArray, count) {

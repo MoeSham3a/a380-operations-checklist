@@ -102,7 +102,7 @@ const mindMapData = {
                     children: [
                         { name: "Report Time (Briefing Room): 01.25 DXB/01:15 Outstation (LRV 7.E.2)" },
                         {
-                            name: "Minimum Cabin Crew Complement (OMA 4.3.1)",
+                            name: "Minimum Cabin Crew Complement (OMA 4.3.1/OME 1.8.1)",
                             children: [
                                 { name: "101-150 seats: 3 CC" },
                                 { name: "151-200 seats: 4 CC" },
@@ -110,7 +110,7 @@ const mindMapData = {
                             ]
                         },
                         {
-                            name: "Minimum Required Cabin Crew by Aircraft Type (OMA 4.3.1)",
+                            name: "Minimum Required Cabin Crew by Aircraft Type (OMA 4.3.1/OME 1.8.1)",
                             children: [
                                 { name: "A380 (3/4 class): 18 (Note 2)" },
                                 { name: "A380 (2 class): 19 (Note 3)" },
@@ -121,7 +121,7 @@ const mindMapData = {
                             ]
                         },
                         {
-                            name: "Operation with less than Minimum Cabin Crew Complement (OMA 4.3.3)",
+                            name: "Operation with less than Minimum Cabin Crew Complement (OMA 4.3.3/OME 1.8.3)",
                             children: [
                                 { name: "The unattended cabin door shall be considered inoperative for the purpose of determining the maximum number of passengers" },
                                 { name: "Carriage of less than regulatory minimum crew shall be authorized by DSVP-FO or his designee" },
@@ -139,10 +139,10 @@ const mindMapData = {
                         {
                             name: "Cabin Crew Briefing Topics (OMA 8.3.20.2.1 / OME 3.1.2.3)",
                             children: [
-                                { name: "Introduction of flight crew, roles and responsibilities" },
+                                { name: "Introduction of flight crew, chain of command, roles and responsibilities" },
                                 { name: "Taxi time, Flight time, and cruise altitudes" },
                                 { name: "Weather and turbulence" },
-                                { name: "Flight deck door policy, Security requirements at destination" }
+                                { name: "Flight deck door policy (if non standard), Security requirements at destination" }
                             ]
                         },
                         {
@@ -198,7 +198,7 @@ const mindMapData = {
                             ]
                         },
                         {
-                            name: "Refueling with passengers (OMA 8.2.1.3.2)",
+                            name: "Refueling with passengers (OMA 8.2.1.3.2/ OME 3.14)",
                             children: [
                                 { name: "Designated Evacuation Doors: 2 main deck (ML1, ML2),\n 1 Upper Deck (UL1 or ML5 if unavailable)" }
                             ]
@@ -986,6 +986,15 @@ const mindMapData = {
                         { name: "The flight crew should take into account all weather information displayed on the ND" },
                         { name: "The flight crew should pay attention to the possibility of a late weather display" }
                     ]
+                }
+            ]
+        },
+        {
+            name:"OME",
+            children: [
+                { name:"A380 Cabin Services Assistant 1.8.5.2",
+                children: [
+                { name: "In the event of an emergency evacuation, follow the instructions of the Cabin Crew." }]
                 }
             ]
         }
